@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if vendor %}{{ vendor.shop_name }}{% else %}Products{% endif %}{% endblock %}
+
+{% block content %}
+<div>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <a href="{% url 'vendor_list' %}" class="btn btn-primary">Back to Vendors</a>
+        <a href="{% url 'user_dashboard' %}" class="btn btn-primary">Home</a>
+        <a href="{% url 'logout' %}" class="btn btn-secondary">LogOut</a>
+    </div>
+    
+    <div style="background-color: #4a7aa6; color: white; padding: 10px; text-align: center; margin-bottom: 20px;">
+        {% if vendor %}
+            {{ vendor.shop_name }} - Products
+        {% else %}
+            Products
+        {% endif %}
+    </div>
+    
+    {% if products %}
+        <div style="background-color: white; border-radius: 4px; overflow: hidden;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead style="background-color: #4a7aa6; color: white;">
+                    <tr>
+                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ccc;">Product Name</th>
+                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ccc;">Price</th>
+                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ccc;">Stock</th>
+                        <th style="padding: 12px; text-align: center; border-bottom: 2px solid #ccc;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in products %}
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 12px; text-align: left;">{{ product.name }}</td>
+                            <td style="padding: 12px; text-align: left;">₹{{ product.price }}</td>
+                            <td style="padding: 12px; text-align: left;">{{ product.stock_quantity }}</td>
+                            <td style="padding: 12px; text-align: center;">
+                                <form method="post" action="{% url 'add_to_cart' %}" style="display: inline-block;">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="product_id" value="{{ product.id }}">
+                                    <button type="submit" class="btn btn-primary" style="padding: 5px 15px; font-size: 14px;">Add to Cart</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div style="text-align: center; padding: 50px; background-color: white; border-radius: 4px;">
+            <p style="font-size: 18px; color: #666;">No products available from this vendor</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

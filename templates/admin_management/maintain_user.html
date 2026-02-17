@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Users{% endblock %}
+
+{% block content %}
+<div>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <a href="{% url 'admin_dashboard' %}" class="btn btn-primary">Dashboard</a>
+        <a href="{% url 'add_user' %}" class="btn btn-primary">+ Add User</a>
+        <a href="{% url 'logout' %}" class="btn btn-secondary">LogOut</a>
+    </div>
+    
+    <div style="background-color: #4a7aa6; color: white; padding: 10px; text-align: center; margin-bottom: 20px;">
+        Manage Users
+    </div>
+    
+    {% if messages %}
+        {% for message in messages %}
+            <div style="padding: 10px; margin-bottom: 10px; border-radius: 4px; 
+                        {% if message.tags %}background-color: {% if 'success' in message.tags %}#d4edda{% elif 'error' in message.tags %}#f8d7da{% else %}#d1ecf1{% endif %}; 
+                        color: {% if 'success' in message.tags %}#155724{% elif 'error' in message.tags %}#721c24{% else %}#0c5460{% endif %};{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+    
+    {% if users %}
+        <div style="background-color: white; border-radius: 4px; overflow: hidden;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead style="background-color: #4a7aa6; color: white;">
+                    <tr>
+                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ccc;">Email</th>
+                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ccc;">First Name</th>
+                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ccc;">Last Name</th>
+                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ccc;">Type</th>
+                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ccc;">Joined</th>
+                        <th style="padding: 12px; text-align: center; border-bottom: 2px solid #ccc;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 12px; text-align: left;">{{ user.email }}</td>
+                            <td style="padding: 12px; text-align: left;">{{ user.first_name }}</td>
+                            <td style="padding: 12px; text-align: left;">{{ user.last_name }}</td>
+                            <td style="padding: 12px; text-align: left;">
+                                <span style="background-color: 
+                                    {% if user.user_type == 'admin' %}#d1ecf1{% elif user.user_type == 'vendor' %}#fff3cd{% else %}#d4edda{% endif %};
+                                    color: {% if user.user_type == 'admin' %}#0c5460{% elif user.user_type == 'vendor' %}#856404{% else %}#155724{% endif %};
+                                    padding: 4px 8px; border-radius: 4px;">
+                                    {{ user.user_type|title }}
+                                </span>
+                            </td>
+                            <td style="padding: 12px; text-align: left;">{{ user.created_at|date:"M d, Y" }}</td>
+                            <td style="padding: 12px; text-align: center;">
+                                <a href="{% url 'update_user' user.id %}" class="btn btn-primary" style="padding: 5px 10px; font-size: 12px; margin-right: 5px;">Edit</a>
+                                <a href="{% url 'delete_user' user.id %}" class="btn btn-secondary" style="padding: 5px 10px; font-size: 12px;" onclick="return confirm('Are you sure?');">Delete</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div style="text-align: center; padding: 50px; background-color: white; border-radius: 4px;">
+            <p style="font-size: 18px; color: #666; margin-bottom: 20px;">No users found</p>
+            <a href="{% url 'add_user' %}" class="btn btn-primary">Add New User</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

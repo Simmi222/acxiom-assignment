@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Transaction History{% endblock %}
+
+{% block content %}
+<div>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <a href="{% url 'vendor_dashboard' %}" class="btn btn-primary">Dashboard</a>
+        <a href="{% url 'logout' %}" class="btn btn-secondary">LogOut</a>
+    </div>
+    
+    <div style="background-color: #4a7aa6; color: white; padding: 10px; text-align: center; margin-bottom: 20px;">
+        Transaction History
+    </div>
+    
+    {% if messages %}
+        {% for message in messages %}
+            <div style="padding: 10px; margin-bottom: 10px; border-radius: 4px; 
+                        {% if message.tags %}background-color: {% if 'success' in message.tags %}#d4edda{% elif 'error' in message.tags %}#f8d7da{% else %}#d1ecf1{% endif %}; 
+                        color: {% if 'success' in message.tags %}#155724{% elif 'error' in message.tags %}#721c24{% else %}#0c5460{% endif %};{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+    
+    {% if transactions %}
+        <div style="background-color: white; border-radius: 4px; overflow: hidden;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead style="background-color: #4a7aa6; color: white;">
+                    <tr>
+                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ccc;">Order ID</th>
+                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ccc;">Customer</th>
+                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ccc;">Amount</th>
+                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ccc;">Type</th>
+                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ccc;">Status</th>
+                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ccc;">Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for transaction in transactions %}
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 12px; text-align: left;">#{{ transaction.order.order_number }}</td>
+                            <td style="padding: 12px; text-align: left;">{{ transaction.user.email }}</td>
+                            <td style="padding: 12px; text-align: left; font-weight: bold;">₹{{ transaction.amount }}</td>
+                            <td style="padding: 12px; text-align: left;">
+                                <span style="background-color: 
+                                    {% if transaction.transaction_type == 'purchase' %}#d4edda{% else %}#f8d7da{% endif %};
+                                    color: {% if transaction.transaction_type == 'purchase' %}#155724{% else %}#721c24{% endif %};
+                                    padding: 4px 8px; border-radius: 4px;">
+                                    {{ transaction.transaction_type|title }}
+                                </span>
+                            </td>
+                            <td style="padding: 12px; text-align: left;">
+                                <span style="background-color: 
+                                    {% if transaction.status == 'completed' %}#d4edda{% elif transaction.status == 'pending' %}#fff3cd{% else %}#f8d7da{% endif %};
+                                    color: {% if transaction.status == 'completed' %}#155724{% elif transaction.status == 'pending' %}#856404{% else %}#721c24{% endif %};
+                                    padding: 4px 8px; border-radius: 4px;">
+                                    {{ transaction.status|title }}
+                                </span>
+                            </td>
+                            <td style="padding: 12px; text-align: left;">{{ transaction.created_at|date:"M d, Y" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div style="text-align: center; padding: 50px; background-color: white; border-radius: 4px;">
+            <p style="font-size: 18px; color: #666;">No transactions yet</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

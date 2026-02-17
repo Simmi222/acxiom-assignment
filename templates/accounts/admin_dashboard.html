@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard - Event Management System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        Welcome Admin
+    </div>
+    
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 30px; justify-content: center;">
+        <a href="{% url 'maintain_user' %}" class="btn btn-primary" style="padding: 15px 30px; font-size: 16px;">Maintain User</a>
+        <a href="{% url 'maintain_vendor' %}" class="btn btn-primary" style="padding: 15px 30px; font-size: 16px;">Maintain Vendor</a>
+    </div>
+    
+    <div style="margin-top: 40px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+        <div class="card" style="text-align: center;">
+            <h3>Total Users</h3>
+            <p style="font-size: 32px; color: #4a7aa6; font-weight: bold; margin: 10px 0;">{{ total_users }}</p>
+        </div>
+        <div class="card" style="text-align: center;">
+            <h3>Total Vendors</h3>
+            <p style="font-size: 32px; color: #4a7aa6; font-weight: bold; margin: 10px 0;">{{ total_vendors }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Vendors{% endblock %}
+
+{% block content %}
+<div>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <a href="{% url 'admin_dashboard' %}" class="btn btn-primary">Dashboard</a>
+        <a href="{% url 'add_vendor' %}" class="btn btn-primary">+ Add Vendor</a>
+        <a href="{% url 'logout' %}" class="btn btn-secondary">LogOut</a>
+    </div>
+    
+    <div style="background-color: #4a7aa6; color: white; padding: 10px; text-align: center; margin-bottom: 20px;">
+        Manage Vendors
+    </div>
+    
+    {% if messages %}
+        {% for message in messages %}
+            <div style="padding: 10px; margin-bottom: 10px; border-radius: 4px; 
+                        {% if message.tags %}background-color: {% if 'success' in message.tags %}#d4edda{% elif 'error' in message.tags %}#f8d7da{% else %}#d1ecf1{% endif %}; 
+                        color: {% if 'success' in message.tags %}#155724{% elif 'error' in message.tags %}#721c24{% else %}#0c5460{% endif %};{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+    
+    {% if vendors %}
+        <div style="background-color: white; border-radius: 4px; overflow: hidden;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead style="background-color: #4a7aa6; color: white;">
+                    <tr>
+                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ccc;">Email</th>
+                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ccc;">Shop Name</th>
+                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ccc;">Category</th>
+                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ccc;">Contact</th>
+                        <th style="padding: 12px; text-align: center; border-bottom: 2px solid #ccc;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for vendor in vendors %}
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 12px; text-align: left;">{{ vendor.user.email }}</td>
+                            <td style="padding: 12px; text-align: left;">{{ vendor.shop_name }}</td>
+                            <td style="padding: 12px; text-align: left;">{{ vendor.category|title }}</td>
+                            <td style="padding: 12px; text-align: left;">{{ vendor.contact_number }}</td>
+                            <td style="padding: 12px; text-align: center;">
+                                <a href="{% url 'update_vendor' vendor.id %}" class="btn btn-primary" style="padding: 5px 10px; font-size: 12px; margin-right: 5px;">Edit</a>
+                                <a href="{% url 'delete_vendor' vendor.id %}" class="btn btn-secondary" style="padding: 5px 10px; font-size: 12px;" onclick="return confirm('Are you sure?');">Delete</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div style="text-align: center; padding: 50px; background-color: white; border-radius: 4px;">
+            <p style="font-size: 18px; color: #666; margin-bottom: 20px;">No vendors found</p>
+            <a href="{% url 'add_vendor' %}" class="btn btn-primary">Add New Vendor</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

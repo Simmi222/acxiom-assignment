@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Event Management System{% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 50px 20px;">
+    <h1 style="color: #4a7aa6; font-size: 36px; margin-bottom: 20px;">Welcome to Event Management System</h1>
+    <p style="font-size: 18px; color: #666; margin-bottom: 40px;">Manage your events, vendors, and orders efficiently</p>
+    
+    {% if user.is_authenticated %}
+        <div class="dashboard-buttons">
+            {% if user.user_type == 'admin' %}
+                <a href="{% url 'admin_dashboard' %}" class="btn btn-primary">Admin Dashboard</a>
+            {% elif user.user_type == 'vendor' %}
+                <a href="{% url 'vendor_dashboard' %}" class="btn btn-primary">Vendor Dashboard</a>
+            {% else %}
+                <a href="{% url 'user_dashboard' %}" class="btn btn-primary">User Dashboard</a>
+            {% endif %}
+        </div>
+    {% else %}
+        <div class="dashboard-buttons">
+            <a href="{% url 'login' %}" class="btn btn-primary">Login</a>
+            <a href="{% url 'user_signup' %}" class="btn btn-primary">Sign Up as User</a>
+            <a href="{% url 'vendor_signup' %}" class="btn btn-primary">Sign Up as Vendor</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

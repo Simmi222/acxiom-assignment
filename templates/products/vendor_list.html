@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Vendor List{% endblock %}
+
+{% block content %}
+<div>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <a href="{% url 'user_dashboard' %}" class="btn btn-primary">Home</a>
+        
+        <form method="get" style="display: flex; gap: 10px; flex: 1; margin: 0 20px;">
+            <select name="category" style="padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                <option value="">-- All Categories --</option>
+                <option value="catering" {% if selected_category == 'catering' %}selected{% endif %}>Catering</option>
+                <option value="florist" {% if selected_category == 'florist' %}selected{% endif %}>Florist</option>
+                <option value="decoration" {% if selected_category == 'decoration' %}selected{% endif %}>Decoration</option>
+                <option value="lighting" {% if selected_category == 'lighting' %}selected{% endif %}>Lighting</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Filter</button>
+        </form>
+        
+        <a href="{% url 'logout' %}" class="btn btn-secondary">LogOut</a>
+    </div>
+    
+    <div style="background-color: #4a7aa6; color: white; padding: 10px; text-align: center; margin-bottom: 20px;">
+        Vendor
+        {% if selected_category %}
+            - {{ selected_category|title }}
+        {% endif %}
+    </div>
+    
+    {% if vendors %}
+        <div style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center;">
+            {% for vendor in vendors %}
+                <div class="vendor-card">
+                    <h3>{{ vendor.shop_name }}</h3>
+                    <p><strong>Contact Details:</strong><br>{{ vendor.contact_number }}</p>
+                    <a href="{% url 'vendor_products' vendor.id %}" class="btn btn-primary" style="width: 100%; text-align: center; padding: 10px;">Shop Item</a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div style="text-align: center; padding: 50px; background-color: white; border-radius: 4px;">
+            <p style="font-size: 18px; color: #666;">No vendors found in this category</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

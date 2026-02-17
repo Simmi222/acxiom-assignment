@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block title %}Vendor Sign Up - Event Management System{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 30px auto; background-color: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);">
+    <h2 style="text-align: center; margin-bottom: 30px; color: #4a7aa6;">Vendor Registration Form</h2>
+    
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <h3 style="color: #333; margin-top: 20px; margin-bottom: 15px;">User Information</h3>
+        
+        <div class="form-group">
+            <label for="username">Name</label>
+            <input type="text" id="username" name="username" required style="padding: 10px;">
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required style="padding: 10px;">
+        </div>
+        
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required style="padding: 10px;">
+        </div>
+        
+        <div class="form-group">
+            <label for="confirm_password">Confirm Password</label>
+            <input type="password" id="confirm_password" name="confirm_password" required style="padding: 10px;">
+        </div>
+        
+        <h3 style="color: #333; margin-top: 25px; margin-bottom: 15px;">Vendor Information</h3>
+        
+        <div class="form-group">
+            <label for="shop_name">Vendor</label>
+            <input type="text" id="shop_name" name="shop_name" placeholder="Shop Name" required style="padding: 10px;">
+        </div>
+        
+        <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category" required style="padding: 10px;">
+                <option value="">-- Select Category --</option>
+                <option value="catering">Catering</option>
+                <option value="florist">Florist</option>
+                <option value="decoration">Decoration</option>
+                <option value="lighting">Lighting</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="contact_number">Contact Number</label>
+            <input type="tel" id="contact_number" name="contact_number" required style="padding: 10px;">
+        </div>
+        
+        <div class="form-group">
+            <label for="address">Address</label>
+            <textarea id="address" name="address" required style="padding: 10px;" rows="3"></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="city">City</label>
+            <input type="text" id="city" name="city" required style="padding: 10px;">
+        </div>
+        
+        <div class="form-group">
+            <label for="state">State</label>
+            <input type="text" id="state" name="state" required style="padding: 10px;">
+        </div>
+        
+        <div class="form-group">
+            <label for="pin_code">Pin Code</label>
+            <input type="text" id="pin_code" name="pin_code" required style="padding: 10px;">
+        </div>
+        
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" style="padding: 10px;" rows="3"></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="logo">Logo/Image</label>
+            <input type="file" id="logo" name="logo" accept="image/*" style="padding: 10px;">
+        </div>
+        
+        <div style="display: flex; gap: 10px; margin-top: 25px;">
+            <button type="submit" class="btn btn-primary" style="flex: 1; padding: 12px;">Sign Up</button>
+            <a href="{% url 'login' %}" class="btn btn-secondary" style="flex: 1; padding: 12px; text-align: center;">Cancel</a>
+        </div>
+    </form>
+    
+    <p style="text-align: center; margin-top: 20px; font-size: 14px;">
+        Already have an account? <a href="{% url 'login' %}" style="color: #4a7aa6;">Login here</a>
+    </p>
+</div>
+{% endblock %}

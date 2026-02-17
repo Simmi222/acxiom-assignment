@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Order Status{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 30px auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <a href="{% url 'product_status' %}" class="btn btn-primary">Back</a>
+        <a href="{% url 'logout' %}" class="btn btn-secondary">LogOut</a>
+    </div>
+    
+    <div style="background-color: #4a7aa6; color: white; padding: 10px; text-align: center; margin-bottom: 20px;">
+        Update Order Status
+    </div>
+    
+    {% if messages %}
+        {% for message in messages %}
+            <div style="padding: 10px; margin-bottom: 10px; border-radius: 4px; 
+                        {% if message.tags %}background-color: {% if 'success' in message.tags %}#d4edda{% elif 'error' in message.tags %}#f8d7da{% else %}#d1ecf1{% endif %}; 
+                        color: {% if 'success' in message.tags %}#155724{% elif 'error' in message.tags %}#721c24{% else %}#0c5460{% endif %};{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+    
+    <div style="background-color: white; padding: 20px; border-radius: 4px; margin-bottom: 20px;">
+        <h3 style="color: #4a7aa6; margin-top: 0;">Order #{{ order.order_number }}</h3>
+        <p><strong>Customer:</strong> {{ order.user.email }}</p>
+        <p><strong>Current Status:</strong> 
+            <span style="background-color: 
+                {% if order.status == 'received' %}#d1ecf1{% elif order.status == 'ready' %}#fff3cd{% else %}#d4edda{% endif %};
+                color: {% if order.status == 'received' %}#0c5460{% elif order.status == 'ready' %}#856404{% else %}#155724{% endif %};
+                padding: 4px 8px; border-radius: 4px;">
+                {{ order.status|title }}
+            </span>
+        </p>
+    </div>
+    
+    <form method="post" class="form">
+        {% csrf_token %}
+        
+        <div style="background-color: white; padding: 20px; border-radius: 4px;">
+            <div style="margin-bottom: 20px;">
+                <p style="margin-bottom: 10px;"><strong>Select New Status:</strong></p>
+                
+                <div style="border: 1px solid #ddd; border-radius: 4px; padding: 15px;">
+                    {% for value, label in form.status.field.choices %}
+                        <div style="margin-bottom: 10px;">
+                            <label style="display: flex; align-items: center; cursor: pointer;">
+                                <input type="radio" name="status" value="{{ value }}" 
+                                    {% if form.status.value == value %}checked{% endif %}
+                                    style="margin-right: 10px; width: auto;">
+                                <span>{{ label }}</span>
+                            </label>
+                        </div>
+                    {% endfor %}
+                </div>
+                
+                {% if form.status.errors %}
+                    <div style="color: #721c24; font-size: 12px; margin-top: 5px;">
+                        {% for error in form.status.errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 10px; font-size: 16px;">Update Status</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

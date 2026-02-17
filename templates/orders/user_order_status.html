@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}My Orders{% endblock %}
+
+{% block content %}
+<div>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <a href="{% url 'user_dashboard' %}" class="btn btn-primary">Dashboard</a>
+        <a href="{% url 'vendor_list' %}" class="btn btn-primary">Continue Shopping</a>
+        <a href="{% url 'logout' %}" class="btn btn-secondary">LogOut</a>
+    </div>
+    
+    <div style="background-color: #4a7aa6; color: white; padding: 10px; text-align: center; margin-bottom: 20px;">
+        My Orders
+    </div>
+    
+    {% if messages %}
+        {% for message in messages %}
+            <div style="padding: 10px; margin-bottom: 10px; border-radius: 4px; 
+                        {% if message.tags %}background-color: {% if 'success' in message.tags %}#d4edda{% elif 'error' in message.tags %}#f8d7da{% else %}#d1ecf1{% endif %}; 
+                        color: {% if 'success' in message.tags %}#155724{% elif 'error' in message.tags %}#721c24{% else %}#0c5460{% endif %};{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+    
+    {% if orders %}
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+            {% for order in orders %}
+                <div style="background-color: white; border: 1px solid #ddd; border-radius: 4px; padding: 20px;">
+                    <h3 style="color: #4a7aa6; margin-top: 0;">Order #{{ order.order_number }}</h3>
+                    <p><strong>Vendor:</strong> {{ order.vendor.shop_name }}</p>
+                    <p><strong>Date:</strong> {{ order.created_at|date:"M d, Y" }}</p>
+                    <p><strong>Grand Total:</strong> ₹{{ order.grand_total }}</p>
+                    <p><strong>Payment Method:</strong> {{ order.payment_method|title }}</p>
+                    <p style="margin-bottom: 10px;"><strong>Status:</strong></p>
+                    <div style="background-color: 
+                        {% if order.status == 'received' %}#d1ecf1{% elif order.status == 'ready' %}#fff3cd{% else %}#d4edda{% endif %};
+                        color: {% if order.status == 'received' %}#0c5460{% elif order.status == 'ready' %}#856404{% else %}#155724{% endif %};
+                        padding: 8px; border-radius: 4px; text-align: center; font-weight: bold;">
+                        {{ order.status|title }}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div style="text-align: center; padding: 50px; background-color: white; border-radius: 4px;">
+            <p style="font-size: 18px; color: #666; margin-bottom: 20px;">No orders yet</p>
+            <a href="{% url 'vendor_list' %}" class="btn btn-primary">Start Shopping</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

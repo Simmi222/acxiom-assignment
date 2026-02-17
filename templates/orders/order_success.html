@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Order Success{% endblock %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 50px auto; background-color: white; padding: 40px; border-radius: 8px; text-align: center;">
+    <div style="background-color: #4a7aa6; color: white; padding: 30px; border-radius: 4px; margin-bottom: 30px;">
+        <p style="font-size: 24px; font-weight: bold; margin-bottom: 10px;">THANK YOU</p>
+        <p style="margin: 0;">Total Amount: Rs/- {{ order.grand_total }}</p>
+    </div>
+    
+    <div style="text-align: left; background-color: #f9f9f9; padding: 20px; border-radius: 4px; margin-bottom: 25px;">
+        <p><strong>Name:</strong> {{ delivery_info.customer_name }}</p>
+        <p><strong>Email:</strong> {{ delivery_info.email }}</p>
+        <p><strong>Phone:</strong> {{ delivery_info.phone_number }}</p>
+        <p><strong>Address:</strong> {{ delivery_info.address }}, {{ delivery_info.city }}, {{ delivery_info.state }} - {{ delivery_info.pin_code }}</p>
+        <p><strong>Payment Method:</strong> {{ order.get_payment_method_display }}</p>
+        <p><strong>Order ID:</strong> {{ order.order_number }}</p>
+    </div>
+    
+    <button onclick="location.href='{% url 'vendor_list' %}'" class="btn btn-primary" style="width: 100%; padding: 12px;">Continue Shopping</button>
+</div>
+{% endblock %}

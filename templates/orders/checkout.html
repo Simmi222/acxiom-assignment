@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 30px auto; background-color: white; padding: 30px; border-radius: 8px;">
+    <h2 style="text-align: center; margin-bottom: 30px; color: #4a7aa6;">Checkout</h2>
+    
+    <div style="background-color: #f9f9f9; padding: 15px; margin-bottom: 25px; border-radius: 4px;">
+        <p style="margin: 5px 0;"><strong>Total Items:</strong> {{ cart.get_cart_count }}</p>
+        <p style="margin: 5px 0;"><strong>Grand Total:</strong> Rs/- {{ cart_total }}</p>
+    </div>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <h3 style="color: #333; margin-bottom: 15px;">Details</h3>
+        
+        <div class="form-group">
+            <label for="customer_name">Name</label>
+            {{ form.customer_name }}
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Number</label>
+            {% if form.email.errors %}
+                {{ form.email }}
+            {% else %}
+                <input type="tel" name="phone_number" id="phone_number" value="{{ form.phone_number.value|default:'' }}" style="padding: 10px;">
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label for="email">E-mail</label>
+            {{ form.email }}
+        </div>
+        
+        <div class="form-group">
+            <label for="payment_method">Payment Method</label>
+            {{ form.payment_method }}
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group">
+                <label for="address">Address</label>
+                {{ form.address }}
+            </div>
+            
+            <div class="form-group">
+                <label for="state">State</label>
+                {{ form.state }}
+            </div>
+            
+            <div class="form-group">
+                <label for="city">City</label>
+                {{ form.city }}
+            </div>
+            
+            <div class="form-group">
+                <label for="pin_code">Pin Code</label>
+                {{ form.pin_code }}
+            </div>
+        </div>
+        
+        <div style="margin-top: 25px;">
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">Order Now</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
